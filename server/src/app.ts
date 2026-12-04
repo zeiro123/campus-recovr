@@ -30,6 +30,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/uploads", express.static(UPLOAD_DIR));
+
+// Committed demo photography, so a fresh clone has images without seeding files.
+const SEED_ASSETS = path.join(process.cwd(), "seed-assets");
+if (existsSync(SEED_ASSETS)) {
+  app.use("/seed-assets", express.static(SEED_ASSETS));
+}
+
 app.use("/api", apiLimiter, router);
 
 // Production: serve the built frontend (frontend/dist) with an SPA fallback,
