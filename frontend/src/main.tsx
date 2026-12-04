@@ -33,7 +33,17 @@ import ForgotPassword from "./pages/auth/ForgotPassword.tsx";
 import ResetPassword from "./pages/auth/ResetPassword.tsx";
 import VerifyEmail from "./pages/auth/VerifyEmail.tsx";
 import NotFound from "./pages/notFound/NotFound.tsx";
-import { RequireAuth, RequireAdmin } from "./components/guards/ProtectedRoute.tsx";
+import { RequireAuth, RequireAdmin } from "./components/guards/ProtectedRoute";
+import Market from "./pages/market/Market";
+import SingleListing from "./pages/market/SingleListing";
+import SellItem from "./pages/market/SellItem";
+import Verify from "./pages/verification/Verify";
+import MyListings from "./dashboard/pages/MyListings";
+import VerificationsManagement from "./dashboard/pages/VerificationsManagement";
+import { initTheme } from "./components/theme/ThemeToggle";
+
+// Apply the saved theme before the first render to avoid a flash.
+initTheme();
 
 const router = createBrowserRouter([
   {
@@ -87,6 +97,30 @@ const router = createBrowserRouter([
       {
         path: "/ai-search",
         element: <AiSearch />,
+      },
+      {
+        path: "/market",
+        element: <Market />,
+      },
+      {
+        path: "/market/sell",
+        element: (
+          <RequireAuth>
+            <SellItem />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: "/market/:listingId",
+        element: <SingleListing />,
+      },
+      {
+        path: "/verify",
+        element: (
+          <RequireAuth>
+            <Verify />
+          </RequireAuth>
+        ),
       },
       {
         path: "/messages",
@@ -187,6 +221,16 @@ const router = createBrowserRouter([
     ),
   },
   {
+    path: "/dashboard/verifications",
+    element: (
+      <RequireAdmin>
+        <DashboardLayout>
+          <VerificationsManagement />
+        </DashboardLayout>
+      </RequireAdmin>
+    ),
+  },
+  {
     path: "/dashboard/settings",
     element: (
       <RequireAuth>
@@ -212,6 +256,16 @@ const router = createBrowserRouter([
       <RequireAuth>
         <DashboardLayout>
           <MyLostItems />
+        </DashboardLayout>
+      </RequireAuth>
+    ),
+  },
+  {
+    path: "/dashboard/myListings",
+    element: (
+      <RequireAuth>
+        <DashboardLayout>
+          <MyListings />
         </DashboardLayout>
       </RequireAuth>
     ),

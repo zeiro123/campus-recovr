@@ -275,7 +275,7 @@ const CategoriesManagement = () => {
               {filteredCategories.map((category) => (
                 <tr
                   key={category.id}
-                  className="transition-colors hover:bg-white/[0.03]"
+                  className="transition-colors hover:bg-ink/5/[0.03]"
                 >
                   <td className="px-6 py-4">
                     {editingId === category.id ? (
@@ -313,7 +313,7 @@ const CategoriesManagement = () => {
                           </button>
                           <button
                             onClick={handleCancel}
-                            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-white/5 hover:text-ink"
+                            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink"
                             title="Cancel edit"
                           >
                             <FaTimes />
@@ -323,7 +323,7 @@ const CategoriesManagement = () => {
                         <>
                           <button
                             onClick={() => handleEdit(category)}
-                            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-white/5 hover:text-ink"
+                            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink"
                             title="Edit category"
                           >
                             <FaEdit />

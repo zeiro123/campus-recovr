@@ -43,6 +43,8 @@ export const baseApi = createApi({
     "foundItems",
     "claims",
     "categories",
+    "verification",
+    "listings",
   ],
 
   endpoints: () => ({}),

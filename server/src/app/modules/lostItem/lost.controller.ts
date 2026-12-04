@@ -48,12 +48,20 @@ const createLostItem = async (req: Request, res: Response) => {
 
 const getLostItem = async (req: Request, res: Response) => {
   try {
-    const result = await lostTItemServices.getLostItem();
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 12);
+    const { items, total } = await lostTItemServices.getLostItem(req.query);
     sendResponse(res, {
       statusCode: StatusCodes.OK,
       success: true,
       message: "Lost items retrieved successfully",
-      data: result,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPage: Math.max(1, Math.ceil(total / limit)),
+      },
+      data: items,
     });
   } catch (error: any) {
     sendResponse(res, {

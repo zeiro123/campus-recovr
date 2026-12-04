@@ -19,7 +19,7 @@ const Home = () => {
       <RecentFoundItem />
       <Reviews />
       <AboutUs />
-      <Faq/>
+      <Faq />
     </>
   );
 };

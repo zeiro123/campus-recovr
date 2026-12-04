@@ -175,7 +175,7 @@ const ReportFoundItem = () => {
                 id="itemImage"
                 type="file"
                 accept={IMAGE_ACCEPT}
-                className="field cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+                className="field cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-ink"
                 onChange={(e) => pickImage(e.target.files?.[0] ?? null)}
               />
               {imagePreview && (

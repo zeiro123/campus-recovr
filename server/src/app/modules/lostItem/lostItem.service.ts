@@ -1,4 +1,4 @@
-import { LostItem } from "@prisma/client";
+import { LostItem, Prisma } from "@prisma/client";
 import { JwtPayload } from "jsonwebtoken";
 import prisma from "../../config/prisma";
 
@@ -63,26 +63,56 @@ const createLostItem = async (userId: string, item: LostItem) => {
   return result;
 };
 
-const getLostItem = async () => {
-  const result = await prisma.lostItem.findMany({
-    where: {
-      isDeleted: false, 
-    },
-    include: {
-      user: {
-        select: {
-          id: true,
-          username: true,
-          userImg: true,
-          phone: true,
-          createdAt: true,
-          updatedAt: true,
+const getLostItem = async (data: any = {}) => {
+  const {
+    searchTerm,
+    page = 1,
+    limit = 12,
+    sortBy = "date",
+    sortOrder = "desc",
+    lostItemName,
+  } = data;
+
+  const whereConditions: Prisma.LostItemWhereInput = { isDeleted: false };
+
+  if (lostItemName) {
+    whereConditions.lostItemName = {
+      contains: lostItemName,
+      mode: "insensitive",
+    };
+  }
+  if (searchTerm) {
+    whereConditions.OR = [
+      { lostItemName: { contains: searchTerm, mode: "insensitive" } },
+      { location: { contains: searchTerm, mode: "insensitive" } },
+      { description: { contains: searchTerm, mode: "insensitive" } },
+    ];
+  }
+
+  const [items, total] = await Promise.all([
+    prisma.lostItem.findMany({
+      where: whereConditions,
+      orderBy: { [sortBy]: sortOrder },
+      skip: (Number(page) - 1) * Number(limit),
+      take: Number(limit),
+      include: {
+        user: {
+          select: {
+            id: true,
+            username: true,
+            userImg: true,
+            phone: true,
+            createdAt: true,
+            updatedAt: true,
+          },
         },
+        category: true,
       },
-      category: true,
-    },
-  });
-  return result;
+    }),
+    prisma.lostItem.count({ where: whereConditions }),
+  ]);
+
+  return { items, total };
 };
 
 // get single lost item

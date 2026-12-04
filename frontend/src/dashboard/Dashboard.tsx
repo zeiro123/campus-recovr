@@ -109,7 +109,7 @@ const Dashboard = () => {
                 {adminStats?.data?.foundItems || "0"}
               </p>
             </div>
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-ok/10 text-[15px] text-ok">
               <FaBoxOpen />
             </div>
           </div>
@@ -123,7 +123,7 @@ const Dashboard = () => {
                 {adminStats?.data?.lostItems || "0"}
               </p>
             </div>
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-bad/10 text-[15px] text-bad">
               <FaExclamationTriangle />
             </div>
           </div>
@@ -137,7 +137,7 @@ const Dashboard = () => {
                 {adminStats?.data?.pendingClaims || "0"}
               </p>
             </div>
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-warn/10 text-[15px] text-warn">
               <FaClipboardList />
             </div>
           </div>
@@ -151,7 +151,7 @@ const Dashboard = () => {
                 {adminStats?.data?.totalUsers || "0"}
               </p>
             </div>
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-[15px] text-accent">
               <FaUsers />
             </div>
           </div>
@@ -178,7 +178,7 @@ const Dashboard = () => {
               return (
                 <div
                   key={activity.id}
-                  className="flex items-start space-x-3 rounded-lg p-3 transition-colors hover:bg-white/[0.03]"
+                  className="flex items-start space-x-3 rounded-lg p-3 transition-colors hover:bg-ink/5/[0.03]"
                 >
                   <div
                     className={`w-2 h-2 rounded-full mt-2 ${style.dot}`}

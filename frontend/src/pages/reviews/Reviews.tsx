@@ -1,4 +1,4 @@
-import { FaQuoteLeft, FaUser } from "react-icons/fa";
+import { FaUser } from "react-icons/fa";
 import StarRatings from "react-star-ratings";
 
 interface Testimonial {
@@ -39,28 +39,40 @@ const testimonials: Testimonial[] = [
   },
 ];
 
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
 const ReviewCard = ({ testimonial }: { testimonial: Testimonial }) => (
-  <figure className="card flex w-80 shrink-0 flex-col items-center gap-5 p-6 text-center sm:w-96">
-    <div className="grid h-14 w-14 place-items-center rounded-full bg-surface-3 text-ink-mute">
-      <FaUser size="20" />
+  <figure className="card flex w-80 shrink-0 flex-col gap-4 p-5 sm:w-96">
+    <div className="flex items-center gap-3">
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink/[0.06] text-[12px] font-semibold text-ink-dim">
+        {initials(testimonial.name)}
+      </div>
+      <figcaption className="min-w-0">
+        <p className="truncate text-[14px] font-semibold text-ink">
+          {testimonial.name}
+        </p>
+        <p className="truncate text-[12px] text-ink-mute">
+          {testimonial.position}
+        </p>
+      </figcaption>
     </div>
 
-    <figcaption>
-      <p className="text-base font-semibold text-ink">{testimonial.name}</p>
-      <p className="mt-0.5 text-sm text-ink-mute">{testimonial.position}</p>
-    </figcaption>
+    <StarRatings
+      rating={testimonial.rating}
+      starDimension="15px"
+      starSpacing="1px"
+      starRatedColor="#1D4ED8"
+      starEmptyColor="rgba(15,23,42,0.15)"
+    />
 
-    <div className="flex justify-center">
-      <StarRatings
-        rating={testimonial.rating}
-        starDimension="20px"
-        starSpacing="2px"
-        starRatedColor="#F87D0D"
-      />
-    </div>
-
-    <blockquote className="text-sm leading-relaxed text-ink-dim">
-      "{testimonial.feedback}"
+    <blockquote className="text-[13.5px] leading-relaxed text-ink-dim">
+      “{testimonial.feedback}”
     </blockquote>
   </figure>
 );
@@ -70,14 +82,14 @@ const Reviews = () => {
   const loop = [...testimonials, ...testimonials];
 
   return (
-    <section className="py-16 lg:py-24">
+    <section className="py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-head">
           <span className="eyebrow">
-            <FaQuoteLeft />
+            <FaUser className="h-3 w-3" />
             Testimonials
           </span>
-          <h2 className="section-title">What UZ Students Say</h2>
+          <h2 className="section-title">What UZ students say</h2>
           <p className="section-sub">
             Hear from the students who got their belongings back on Campus
             RecovR
@@ -85,19 +97,26 @@ const Reviews = () => {
         </div>
       </div>
 
-      {/* Sliding marquee — pauses on hover */}
-      <div
-        className="marquee-paused overflow-hidden"
-        aria-label="Student testimonials"
-      >
-        <div className="animate-marquee flex w-max gap-6 px-4 py-2">
-          {loop.map((testimonial, i) => (
-            <ReviewCard
-              key={`${testimonial.name}-${i}`}
-              testimonial={testimonial}
-            />
-          ))}
+      {/* Sliding marquee — pauses on hover, edges fade into the canvas */}
+      <div className="relative">
+        <div className="marquee-paused overflow-hidden py-1">
+          <div className="animate-marquee flex w-max gap-5 px-4">
+            {loop.map((testimonial, i) => (
+              <ReviewCard
+                key={`${testimonial.name}-${i}`}
+                testimonial={testimonial}
+              />
+            ))}
+          </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-canvas to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-canvas to-transparent"
+        />
       </div>
     </section>
   );

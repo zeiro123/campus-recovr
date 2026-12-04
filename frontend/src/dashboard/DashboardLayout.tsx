@@ -18,6 +18,8 @@ import {
   FaList,
   FaComments,
   FaInbox,
+  FaIdCard,
+  FaTag,
 } from "react-icons/fa";
 import { useUserVerification, signOut } from "../auth/auth";
 import "react-toastify/dist/ReactToastify.css";
@@ -28,6 +30,8 @@ import {
   DropdownDivider,
 } from "flowbite-react";
 import toastNotify from "../components/modal/toastNotify";
+import ThemeToggle from "../components/theme/ThemeToggle";
+import LogoMark from "../components/brand/LogoMark";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -83,6 +87,13 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       adminOnly: true,
     },
     {
+      title: "Verifications",
+      icon: <FaIdCard />,
+      path: "/dashboard/verifications",
+      badge: null,
+      adminOnly: true,
+    },
+    {
       title: "My Lost Items",
       icon: <FaSearch />,
       path: "/dashboard/myLostItems",
@@ -100,6 +111,13 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       title: "My Claims",
       icon: <FaBoxOpen />,
       path: "/dashboard/myClaimRequest",
+      badge: null,
+      adminOnly: false,
+    },
+    {
+      title: "My Listings",
+      icon: <FaTag />,
+      path: "/dashboard/myListings",
       badge: null,
       adminOnly: false,
     },
@@ -160,11 +178,9 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         <div className="flex items-center justify-between border-b border-line p-4">
           {!sidebarCollapsed && (
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-indigo-500 shadow-glow">
-                <FaSearch className="text-sm text-white" />
-              </span>
+              <LogoMark size={36} />
               <div className="leading-tight">
-                <h1 className="text-[15px] font-extrabold tracking-tight text-ink">
+                <h1 className="text-[14px] font-semibold tracking-tight text-ink">
                   Campus RecovR
                 </h1>
                 <p className="text-[11px] font-medium text-ink-mute">
@@ -177,7 +193,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           {/* Mobile Close Button */}
           <button
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-white/5 hover:text-ink lg:hidden"
+            className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink lg:hidden"
           >
             <FaTimes />
           </button>
@@ -185,7 +201,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           {/* Desktop Collapse Button */}
           <button
             onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            className="hidden rounded-lg p-2 text-ink-mute transition-colors hover:bg-white/5 hover:text-ink lg:block"
+            className="hidden rounded-lg p-2 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink lg:block"
           >
             {sidebarCollapsed ? <FaChevronRight /> : <FaChevronLeft />}
           </button>
@@ -199,10 +215,10 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 key={index}
                 to={item.path}
                 onClick={() => setSidebarOpen(false)}
-                className={`group relative flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
+                className={`group relative flex items-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
                   isActive(item.path)
-                    ? "bg-white/[0.07] text-ink"
-                    : "text-ink-dim hover:bg-white/5 hover:text-ink"
+                    ? "bg-accent/[0.08] text-accent"
+                    : "text-ink-dim hover:bg-ink/5 hover:text-ink"
                 }`}
               >
                 <div
@@ -246,7 +262,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <div className="px-3 space-y-1">
             <Link
               to="/"
-              className="group relative flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-ink-dim transition-colors duration-150 hover:bg-white/5 hover:text-ink"
+              className="group relative flex items-center rounded-lg px-3 py-2.5 text-sm font-medium text-ink-dim transition-colors duration-150 hover:bg-ink/5 hover:text-ink"
             >
               <div
                 className={`flex-shrink-0 ${
@@ -294,12 +310,12 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         }`}
       >
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/75 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-xl">
           <div className="flex items-center justify-between px-4 py-3">
             {/* Mobile Menu Button */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 text-ink-dim transition-colors hover:bg-white/5 hover:text-ink lg:hidden"
+              className="rounded-lg p-2 text-ink-dim transition-colors hover:bg-ink/5 hover:text-ink lg:hidden"
             >
               <FaBars />
             </button>
@@ -324,6 +340,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
 
             {/* User Actions */}
             <div className="flex items-center gap-3">
+              <ThemeToggle />
               <div className="hidden text-right sm:block">
                 <p className="text-sm font-semibold text-ink">
                   {user?.name || "User"}
@@ -385,7 +402,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 </DropdownHeader>
 
                 {user?.role === "ADMIN" && (
-                  <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                  <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                     <Link
                       to="/dashboard"
                       className="flex w-full items-center gap-2.5"
@@ -396,7 +413,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </DropdownItem>
                 )}
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/settings"
                     className="flex w-full items-center gap-2.5"
@@ -406,7 +423,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myLostItems"
                     className="flex w-full items-center gap-2.5"
@@ -416,7 +433,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myFoundItems"
                     className="flex w-full items-center gap-2.5"
@@ -426,7 +443,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myClaimRequest"
                     className="flex w-full items-center gap-2.5"
@@ -436,7 +453,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/receivedClaims"
                     className="flex w-full items-center gap-2.5"
@@ -446,7 +463,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link to="/" className="flex w-full items-center gap-2.5">
                     <FaHome className="text-accent" />
                     <span>Back to Site</span>

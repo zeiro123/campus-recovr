@@ -145,58 +145,63 @@ const SingleFoundItem = () => {
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
             <Link
               to="/foundItems"
-              className="link-accent mb-4 inline-flex items-center gap-2 text-sm"
+              className="mb-4 inline-flex items-center gap-2 text-[13px] font-medium text-ink-mute transition-colors hover:text-ink"
             >
-              <FaArrowLeft />
-              Back to Found Items
+              <FaArrowLeft className="h-3 w-3" />
+              Back to found items
             </Link>
-            <h1 className="mb-2 text-3xl font-bold text-ink md:text-4xl">
-              {foundItemData?.foundItemName || "Found Item"}
-            </h1>
-            <p className="text-ink-dim">
-              Found item details and claim information
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-[1.75rem] font-semibold tracking-[-0.02em] text-ink md:text-[2rem]">
+                {foundItemData?.foundItemName || "Found Item"}
+              </h1>
+              {foundItemData?.isClaimed ? (
+                <span className="badge badge-ok">
+                  <FaCheckCircle className="h-2.5 w-2.5" />
+                  Claimed
+                </span>
+              ) : (
+                <span className="badge badge-accent">
+                  <FaBoxOpen className="h-2.5 w-2.5" />
+                  Available
+                </span>
+              )}
+            </div>
+            <p className="mt-1.5 text-[13.5px] text-ink-mute">
+              Handed in at {foundItemData?.location || "campus"}
+              {foundItemData?.date
+                ? ` on ${new Date(foundItemData.date).toLocaleDateString(
+                    "en-US",
+                    { month: "long", day: "numeric", year: "numeric" }
+                  )}`
+                : ""}
             </p>
           </div>
         </div>
 
         {/* Main Content */}
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Image Section */}
             <div className="space-y-6">
               <div className="group relative">
-                <div className="aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-card">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface-2 shadow-card">
                   <ItemPhoto
                     src={foundItemData?.img}
                     alt={foundItemData?.foundItemName}
                     className="h-full w-full"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                </div>
-
-                {/* Status Badge */}
-                <div className="absolute right-4 top-4">
-                  {foundItemData?.isClaimed ? (
-                    <span className="badge badge-ok bg-surface/90 backdrop-blur-md">
-                      <FaCheckCircle />
-                      Claimed
-                    </span>
-                  ) : (
-                    <span className="badge badge-accent bg-surface/90 backdrop-blur-md">
-                      <FaBoxOpen />
-                      Available
-                    </span>
-                  )}
                 </div>
               </div>
             </div>
 
             {/* Details Section */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               {/* Description */}
               <div className="card p-6">
-                <h2 className="mb-4 text-xl font-bold text-ink">Description</h2>
-                <p className="leading-relaxed text-ink-dim">
+                <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-mute">
+                  Description
+                </h2>
+                <p className="text-[14px] leading-relaxed text-ink-dim">
                   {foundItemData?.description ||
                     "No description available for this item."}
                 </p>
@@ -206,11 +211,11 @@ const SingleFoundItem = () => {
               <div className="card p-6">
                 <dl className="divide-y divide-line">
                   <div className="flex items-center justify-between gap-4 py-3 first:pt-0">
-                    <dt className="flex items-center gap-2.5 text-sm text-ink-mute">
-                      <FaCalendarAlt className="text-accent" />
-                      Date Found
+                    <dt className="flex items-center gap-2.5 text-[13px] text-ink-mute">
+                      <FaCalendarAlt className="h-3 w-3 text-ink-mute" />
+                      Date found
                     </dt>
-                    <dd className="text-right text-sm font-semibold text-ink">
+                    <dd className="text-[13.5px] font-medium text-ink">
                       {foundItemData?.date
                         ? new Date(foundItemData.date).toLocaleDateString(
                             "en-US",
@@ -225,18 +230,18 @@ const SingleFoundItem = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-4 py-3">
-                    <dt className="flex items-center gap-2.5 text-sm text-ink-mute">
-                      <FaMapMarkerAlt className="text-accent" />
+                    <dt className="flex items-center gap-2.5 text-[13px] text-ink-mute">
+                      <FaMapMarkerAlt className="h-3 w-3 text-ink-mute" />
                       Location
                     </dt>
-                    <dd className="text-right text-sm font-semibold text-ink">
+                    <dd className="text-right text-[13.5px] font-medium text-ink">
                       {foundItemData?.location || "Location not specified"}
                     </dd>
                   </div>
 
                   <div className="flex items-center justify-between gap-4 py-3">
-                    <dt className="flex items-center gap-2.5 text-sm text-ink-mute">
-                      <FaTag className="text-accent" />
+                    <dt className="flex items-center gap-2.5 text-[13px] text-ink-mute">
+                      <FaTag className="h-3 w-3 text-ink-mute" />
                       Category
                     </dt>
                     <dd className="text-right text-sm font-semibold text-ink">

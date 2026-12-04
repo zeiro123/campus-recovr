@@ -248,7 +248,7 @@ const MyFoundItems = () => {
                   {myFoundItems?.data?.map((myFoundItem: MyFoundItem) => (
                     <tr
                       key={myFoundItem.id}
-                      className="transition-colors duration-200 hover:bg-white/[0.03]"
+                      className="transition-colors duration-200 hover:bg-ink/5/[0.03]"
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center">

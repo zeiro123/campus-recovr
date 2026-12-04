@@ -116,9 +116,17 @@ const Login = () => {
           </div>
 
           <div>
-            <label htmlFor="password" className="field-label">
-              Password
-            </label>
+            <div className="mb-1.5 flex items-baseline justify-between">
+              <label htmlFor="password" className="field-label mb-0">
+                Password
+              </label>
+              <Link
+                to="/forgot-password"
+                className="text-[12.5px] font-medium text-accent hover:text-accent-deep"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <div className="relative">
               <input
                 id="password"
@@ -164,12 +172,6 @@ const Login = () => {
             </button>
           )}
 
-          <div className="text-right">
-            <Link to="/forgot-password" className="link-accent text-sm">
-              Forgot password?
-            </Link>
-          </div>
-
           {/* Social sign-in */}
           <div className="space-y-3">
             <div className="flex items-center">
@@ -183,8 +185,8 @@ const Login = () => {
               <button
                 type="button"
                 onClick={() => signInWithProvider("google")}
-                disabled={oauthLoading !== null}
-                className="btn btn-outline flex w-full items-center justify-center gap-2"
+                disabled={oauthLoading !== null || !oauthConfigured}
+                className="btn btn-outline flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {oauthLoading === "google" ? (
                   <Spinner size="sm" className="text-accent" />
@@ -195,9 +197,9 @@ const Login = () => {
               </button>
             </div>
             {!oauthConfigured && (
-              <p className="text-center text-[11px] text-ink-mute">
-                Social sign-in activates once the providers are configured in
-                Supabase.
+              <p className="text-center text-[12.5px] leading-relaxed text-ink-dim">
+                Google sign-in is not enabled yet. Use your username and
+                password.
               </p>
             )}
           </div>
