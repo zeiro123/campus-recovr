@@ -4,6 +4,7 @@ export type Tmeta = {
   total: number;
   page: number;
   limit: number;
+  totalPage?: number;
 };
 
 type TReponse<T> = {

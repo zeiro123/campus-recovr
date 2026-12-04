@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { FaLinkedin, FaGithub, FaSearch } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+import LogoMark from "../brand/LogoMark";
 
 const Footers = () => {
   const year = new Date().getFullYear();
@@ -20,27 +21,26 @@ const Footers = () => {
   ];
 
   return (
-    <footer className="border-t border-line bg-surface/40">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-indigo-500">
-                <FaSearch className="text-sm text-white" />
-              </span>
-              <span className="text-lg font-extrabold tracking-tight text-ink">
+            <Link to="/" className="flex items-center gap-2.5">
+              <LogoMark size={32} />
+              <span className="text-[15px] font-semibold tracking-tight text-ink">
                 Campus RecovR
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-mute">
-              Connecting UZ students with their lost belongings, one item at a time.
+            <p className="mt-3.5 max-w-xs text-[13px] leading-relaxed text-ink-mute">
+              Connecting UZ students with their lost belongings, one item at a
+              time.
             </p>
           </div>
 
           {/* Quick links */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-mute">
+            <h2 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-mute">
               Quick Links
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -59,7 +59,7 @@ const Footers = () => {
 
           {/* Get involved */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-mute">
+            <h2 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-mute">
               Get Involved
             </h2>
             <ul className="space-y-2.5 text-sm">
@@ -78,7 +78,7 @@ const Footers = () => {
 
           {/* About the project */}
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-mute">
+            <h2 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ink-mute">
               About The Project
             </h2>
             <p className="text-sm leading-relaxed text-ink-mute">
@@ -98,7 +98,7 @@ const Footers = () => {
               href="https://github.com/zeiro123"
               target="_blank"
               rel="noopener noreferrer"
-              className="grid h-9 w-9 place-items-center rounded-lg text-ink-dim transition hover:bg-white/5 hover:text-ink"
+              className="grid h-9 w-9 place-items-center rounded-lg text-ink-dim transition hover:bg-ink/5 hover:text-ink"
               aria-label="GitHub profile"
             >
               <FaGithub size={18} />
@@ -107,7 +107,7 @@ const Footers = () => {
               href="https://www.linkedin.com/in/testimony-chimberengwa-2b074929b"
               target="_blank"
               rel="noopener noreferrer"
-              className="grid h-9 w-9 place-items-center rounded-lg text-ink-dim transition hover:bg-white/5 hover:text-ink"
+              className="grid h-9 w-9 place-items-center rounded-lg text-ink-dim transition hover:bg-ink/5 hover:text-ink"
               aria-label="LinkedIn profile"
             >
               <FaLinkedin size={18} />

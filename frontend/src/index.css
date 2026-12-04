@@ -2,6 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Theme tokens ─────────────────────────────────────────────────────
+   Light is the default. `.dark` on <html> swaps every variable, so the
+   same utility classes render correctly in both themes. */
+:root {
+  --canvas: 246 247 249;
+  --surface: 255 255 255;
+  --surface-2: 243 245 248;
+  --surface-3: 236 239 244;
+  --surface-4: 226 231 239;
+  --card: 255 255 255;
+  --line: 15 23 42;
+  --line-a: 0.10;
+  --line-strong-a: 0.20;
+  --ink: 15 23 42;
+  --ink-dim: 71 82 103;
+  --ink-mute: 92 102 117;
+  --accent: 29 78 216;
+  --accent-soft: 47 98 224;
+  --accent-strong: 26 69 192;
+  --accent-deep: 21 55 158;
+  --accent-ink: 255 255 255;
+  --ok: 15 123 95;
+  --warn: 154 91 0;
+  --bad: 192 40 60;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -18px rgba(15, 23, 42, 0.2);
+  --shadow-pop: 0 16px 40px -12px rgba(15, 23, 42, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 8px 20px -12px rgba(29, 78, 216, 0.45);
+  --shadow-ring: 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --canvas: 9 13 20;
+  --surface: 18 26 36;
+  --surface-2: 26 36 49;
+  --surface-3: 34 48 63;
+  --surface-4: 43 58 76;
+  --card: 18 26 36;
+  --line: 148 163 184;
+  --line-a: 0.14;
+  --line-strong-a: 0.3;
+  --ink: 238 243 249;
+  --ink-dim: 176 187 201;
+  --ink-mute: 140 153 172;
+  --accent: 96 148 255;
+  --accent-soft: 132 172 255;
+  --accent-strong: 76 130 247;
+  --accent-deep: 58 104 214;
+  --accent-ink: 9 14 22;
+  --ok: 52 211 153;
+  --warn: 250 190 60;
+  --bad: 251 130 148;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 12px 30px -20px rgba(0, 0, 0, 0.9);
+  --shadow-pop: 0 20px 44px -18px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 8px 24px -12px rgba(96, 148, 255, 0.5);
+  --shadow-ring: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -10,24 +72,14 @@
 
   body {
     @apply bg-canvas text-ink antialiased;
-    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
-      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-
-  /* Ambient brand glow behind the whole app (sections stay transparent) */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(55rem 38rem at 12% -8%, rgba(248, 125, 13, 0.08), transparent 62%),
-      radial-gradient(48rem 32rem at 88% 4%, rgba(30, 86, 160, 0.16), transparent 60%);
-    pointer-events: none;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
-    @apply bg-accent/30 text-white;
+    @apply bg-accent/15 text-ink;
   }
 
   h1,
@@ -35,11 +87,16 @@
   h3,
   h4 {
     @apply tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Keyboard focus everywhere */
   :focus-visible {
-    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-canvas;
+    @apply outline-none ring-2 ring-accent/45 ring-offset-2 ring-offset-canvas;
   }
 
   /* Custom scrollbar */
@@ -51,14 +108,26 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgb(var(--ink) / 0.18);
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.24);
+    background: rgb(var(--ink) / 0.3);
     background-clip: content-box;
+  }
+
+  /* Keep browser autofill from repainting fields with its own tint */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: rgb(var(--ink));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface)) inset;
+    caret-color: rgb(var(--ink));
+    transition: background-color 9999s ease-in-out 0s;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -75,105 +144,104 @@
 
 @layer components {
   /* ── Text ─────────────────────────────────────────────────────── */
-  /* Subtle single-purpose gradient for headline emphasis */
+  /* Headline emphasis: single-hue, no gradient wash */
   .text-gradient {
-    @apply bg-gradient-to-r from-accent-soft via-accent to-accent2 bg-clip-text text-transparent;
+    @apply text-accent;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-mute;
   }
 
   .section-title {
-    @apply text-3xl font-bold leading-[1.1] tracking-tight text-ink md:text-4xl lg:text-[2.75rem];
+    @apply text-[1.4rem] font-semibold leading-[1.2] tracking-[-0.02em] text-ink md:text-[1.65rem] lg:text-[1.9rem];
   }
 
   .section-sub {
-    @apply text-base leading-relaxed text-ink-dim md:text-lg;
+    @apply text-[15px] leading-relaxed text-ink-dim md:text-base;
   }
 
   .section-head {
-    @apply mx-auto mb-12 max-w-2xl space-y-4 text-center lg:mb-16;
+    @apply mb-8 max-w-2xl space-y-2.5 border-b border-line pb-5 lg:mb-10;
   }
 
   /* ── Buttons ──────────────────────────────────────────────────── */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold leading-none transition duration-150 ease-out disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-[13.5px] font-semibold leading-none transition duration-150 ease-out disabled:pointer-events-none disabled:opacity-45;
   }
-  /* Primary: crisp white on dark (modern SaaS default) */
+  /* Primary: solid ink, flips with the theme */
   .btn-primary {
-    @apply bg-white text-canvas shadow-sm hover:bg-zinc-200 active:scale-[0.98];
+    @apply bg-ink text-canvas shadow-sm hover:bg-ink/90 active:bg-ink;
   }
-  /* Brand: accent fill for high-emphasis actions (dark ink keeps 6.9:1 contrast) */
+  /* Brand: accent fill for the hero / highest-emphasis action */
   .btn-brand {
-    @apply bg-accent-strong text-accent-ink shadow-glow hover:bg-accent active:scale-[0.98];
+    @apply bg-accent text-accent-ink shadow-sm hover:bg-accent-strong active:bg-accent-deep;
   }
   .btn-outline {
-    @apply border border-line-strong text-ink hover:border-white/25 hover:bg-white/5 active:scale-[0.98];
+    @apply border border-line-strong bg-surface text-ink hover:border-ink/25 hover:bg-surface-2;
   }
   .btn-ghost {
-    @apply text-ink-dim hover:bg-white/5 hover:text-ink;
+    @apply text-ink-dim hover:bg-ink/[0.05] hover:text-ink;
   }
   .btn-danger {
-    @apply border border-rose-500/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 active:scale-[0.98];
+    @apply border border-bad/25 bg-surface text-bad hover:bg-bad/10;
   }
   .btn-sm {
-    @apply rounded-lg px-3 py-1.5 text-xs;
+    @apply rounded-md px-2.5 py-1.5 text-[12px];
   }
   .btn-lg {
-    @apply rounded-xl px-6 py-3 text-[15px];
+    @apply rounded-lg px-5 py-2.5 text-sm;
   }
 
   /* ── Surfaces ─────────────────────────────────────────────────── */
   .card {
-    @apply rounded-2xl border border-line bg-surface shadow-card;
+    @apply rounded-xl border border-line bg-surface shadow-card;
   }
   .card-hover {
-    @apply transition duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-pop;
+    @apply transition duration-200 hover:border-line-strong hover:shadow-pop;
   }
 
   /* ── Forms ────────────────────────────────────────────────────── */
   .field {
-    @apply block w-full rounded-xl border border-line-strong bg-surface-2 px-4 py-2.5 text-sm text-ink transition placeholder:text-ink-mute focus:border-accent/60 focus:outline-none focus:ring-4 focus:ring-accent/15;
+    @apply block w-full rounded-lg border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-ink transition placeholder:text-ink-mute/80 hover:border-ink/20 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10;
   }
   .field-label {
-    @apply mb-1.5 block text-sm font-medium text-ink-dim;
+    @apply mb-1.5 block text-[13px] font-medium text-ink-dim;
   }
   .field-error {
-    @apply mt-1.5 text-sm font-medium text-rose-400;
+    @apply mt-1.5 text-[13px] font-medium text-bad;
   }
 
   /* ── Badges / chips ───────────────────────────────────────────── */
   .badge {
-    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.06em];
   }
   .badge-ok {
-    @apply border-ok/30 bg-ok/10 text-emerald-300;
+    @apply border-ok/20 bg-ok/10 text-ok;
   }
   .badge-danger {
-    @apply border-bad/30 bg-bad/10 text-rose-300;
+    @apply border-bad/20 bg-bad/10 text-bad;
   }
   .badge-warn {
-    @apply border-warn/30 bg-warn/10 text-amber-300;
+    @apply border-warn/20 bg-warn/10 text-warn;
   }
   .badge-accent {
-    @apply border-accent/30 bg-accent/10 text-accent-soft;
+    @apply border-accent/20 bg-accent/10 text-accent;
   }
   .badge-neutral {
-    @apply border-line-strong bg-white/5 text-ink-dim;
+    @apply border-line-strong bg-surface-2 text-ink-dim;
   }
 
   /* ── Loading ──────────────────────────────────────────────────── */
   .skeleton {
-    @apply animate-pulse rounded-xl bg-white/[0.06];
+    @apply animate-pulse rounded-lg bg-ink/[0.06];
   }
 
   /* ── Misc ─────────────────────────────────────────────────────── */
   .link-accent {
-    @apply font-medium text-accent-soft transition-colors hover:text-white;
+    @apply font-medium text-accent underline-offset-4 transition-colors hover:text-accent-deep hover:underline;
   }
 
-  /* Page wrapper: keeps sections transparent so the ambient glow shows */
   .page {
     @apply min-h-screen;
   }
@@ -198,7 +266,6 @@
 }
 
 /* ── "Powered by Young and Dynamic UZ" ───────────────────────────── */
-/* The partner color-wheel mark rotates like a wheel… */
 @keyframes wheel-spin {
   from {
     transform: rotate(0deg);
@@ -212,16 +279,15 @@
   animation: wheel-spin 10s linear infinite;
 }
 
-/* …and the credit types itself out, then deletes and retypes. */
 .typewriter {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
-  border-right: 2px solid #f87d0d;
+  border-right: 2px solid rgb(var(--accent));
   width: 0;
   animation:
-    typing 3.5s steps(31, end) infinite alternate,
+    typing 4s steps(34, end) infinite alternate,
     blink-caret 0.7s step-end infinite;
 }
 
@@ -230,7 +296,7 @@
     width: 0;
   }
   to {
-    width: 31ch;
+    width: 34ch;
   }
 }
 

@@ -154,7 +154,7 @@ const Messages = () => {
                   </p>
                 </div>
                 {(chat.unreadCount ?? 0) > 0 && (
-                  <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-white">
+                  <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-xs font-bold text-accent-ink">
                     {chat.unreadCount}
                   </span>
                 )}
@@ -509,7 +509,7 @@ const ChatThread = ({ chatId }: { chatId: string }) => {
                             isDeletedForAll
                               ? "bg-surface-2 italic text-ink-mute"
                               : mine
-                              ? "rounded-br-sm bg-accent text-white"
+                              ? "rounded-br-sm bg-accent text-accent-ink"
                               : "rounded-bl-sm bg-surface-2 text-ink"
                           }`}
                         >
@@ -529,7 +529,7 @@ const ChatThread = ({ chatId }: { chatId: string }) => {
                           )}
                           <p
                             className={`mt-1 text-right text-[10px] ${
-                              mine && !isDeletedForAll ? "text-white/70" : "text-ink-mute"
+                              mine && !isDeletedForAll ? "text-accent-ink/70" : "text-ink-mute"
                             }`}
                           >
                             {exactTime(m.createdAt)}
@@ -736,7 +736,7 @@ const ChatThread = ({ chatId }: { chatId: string }) => {
               className="btn btn-brand flex h-11 w-11 shrink-0 items-center justify-center !p-0 disabled:opacity-50"
             >
               {sending ? (
-                <Spinner size="sm" className="text-white" />
+                <Spinner size="sm" className="text-accent-ink" />
               ) : (
                 <FaPaperPlane className="h-4 w-4" />
               )}

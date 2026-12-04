@@ -102,7 +102,7 @@ const AiAssistant = () => {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label="Open the Campus RecovR assistant"
-          className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/40 transition hover:scale-105 focus:outline-none"
+          className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-pop transition hover:bg-accent-strong focus:outline-none"
         >
           {open ? (
             <FaTimes className="h-5 w-5" />
@@ -110,7 +110,7 @@ const AiAssistant = () => {
             <FaRobot className="h-6 w-6" />
           )}
           {!tourDone && !open && (
-            <span className="absolute -right-0.5 -top-0.5 h-4 w-4 animate-pulse rounded-full border-2 border-white bg-amber-400" />
+            <span className="absolute right-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-accent bg-white" />
           )}
         </button>
       )}

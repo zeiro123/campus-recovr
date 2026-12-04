@@ -138,6 +138,13 @@ const LostItemsPage = () => {
 
   const totalPages = lostItems?.meta?.totalPage || 1;
 
+  // Newest first — recency is the primary signal when scanning for your item.
+  const items = [...(lostItems?.data ?? [])].sort(
+    (a: lostItem, b: lostItem) =>
+      new Date(b?.date || b?.createdAt || 0).getTime() -
+      new Date(a?.date || a?.createdAt || 0).getTime()
+  );
+
   if (isLoading)
     return (
       <div className="page">
@@ -176,92 +183,92 @@ const LostItemsPage = () => {
 
   return (
     <div className="page pb-16">
-      <div className="mx-auto max-w-screen-2xl px-4 py-8 sm:py-6 lg:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="section-head">
-          <h2 className="section-title">All Lost Items</h2>
-          <p className="section-sub">
-            Help reunite people with their lost belongings
-          </p>
-        </div>
-
-        {/* Search is handled by the AI Search page — browse-only listing here */}
-
-        {/* Results Info */}
-        <div className="mb-6">
-          <p className="text-center text-sm font-medium text-ink-mute">
-            {`Showing ${lostItems?.data?.length || 0} lost items`}
+        <div className="mb-8 flex flex-col justify-between gap-3 border-b border-line pb-6 sm:flex-row sm:items-end">
+          <div>
+            <span className="eyebrow">Browse</span>
+            <h2 className="mt-2 text-[1.75rem] font-semibold tracking-[-0.02em] text-ink md:text-[2rem]">
+              All Lost Items
+            </h2>
+            <p className="mt-1.5 text-[15px] text-ink-dim">
+              Reported missing by students and staff across campus.
+            </p>
+          </div>
+          <p className="shrink-0 text-[13px] font-medium text-ink-mute">
+            {lostItems?.meta?.total ?? lostItems?.data?.length ?? 0} reported
           </p>
         </div>
       </div>
 
       {/* card items */}
-      <div className="container mx-auto px-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-start gap-6">
           <div className="min-w-0 flex-1">
-            {lostItems?.data?.length === 0 ? (
+            {items.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="mx-auto mb-6 grid h-24 w-24 place-items-center rounded-2xl border border-line bg-surface shadow-card">
-                  <FaSearch className="text-2xl text-ink-mute" />
+                <div className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-xl border border-line bg-surface shadow-card">
+                  <FaSearch className="text-xl text-ink-mute" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold text-ink">
+                <h3 className="mb-2 text-lg font-semibold text-ink">
                   No lost items yet
                 </h3>
-                <p className="mx-auto mb-6 max-w-md text-ink-dim">
+                <p className="mx-auto mb-6 max-w-md text-sm text-ink-dim">
                   No lost items have been reported yet. Check back later or be
                   the first to report a lost item!
                 </p>
               </div>
             ) : (
-              <div className="mx-auto grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
-                {lostItems?.data?.map((lostItem: lostItem) => {
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {items.map((lostItem: lostItem) => {
                   const isSelected = selected?.id === lostItem?.id;
                   return (
                     <button
                       type="button"
                       key={lostItem?.id}
                       onClick={() => setSelected(isSelected ? null : lostItem)}
-                      className={`card card-hover group flex aspect-square flex-col overflow-hidden p-0 text-left transition ${
-                        isSelected ? "ring-2 ring-accent" : ""
+                      className={`card card-hover group flex flex-col overflow-hidden p-0 text-left ${
+                        isSelected ? "border-accent ring-1 ring-accent" : ""
                       }`}
                     >
-                      <div className="relative min-h-0 flex-1 overflow-hidden">
+                      <div className="relative overflow-hidden border-b border-line bg-surface-2">
                         <ItemPhoto
                           src={lostItem?.img}
                           alt={lostItem?.lostItemName}
-                          className="h-full w-full"
+                          className="h-40 w-full"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-
                         {lostItem?.isFound ? (
-                          <span className="badge badge-ok absolute right-2 top-2 bg-surface/90 text-[10px] backdrop-blur-md">
+                          <span className="badge badge-ok absolute right-2 top-2 bg-surface/95 backdrop-blur-sm">
                             <FaCheck className="h-2.5 w-2.5" />
                             Found
                           </span>
                         ) : (
-                          <span className="badge badge-danger absolute right-2 top-2 bg-surface/90 text-[10px] backdrop-blur-md">
+                          <span className="badge badge-danger absolute right-2 top-2 bg-surface/95 backdrop-blur-sm">
                             <FaExclamationTriangle className="h-2.5 w-2.5" />
                             Lost
                           </span>
                         )}
                       </div>
 
-                      <div className="shrink-0 p-3">
-                        <h3 className="mb-1.5 line-clamp-1 text-sm font-bold text-ink transition-colors group-hover:text-accent">
+                      <div className="flex flex-1 flex-col p-4">
+                        <h3 className="line-clamp-1 text-[14.5px] font-semibold text-ink">
                           {lostItem?.lostItemName}
                         </h3>
-                        <div className="space-y-1 text-xs text-ink-dim">
+                        <div className="mt-2 space-y-1.5 text-[12.5px] text-ink-mute">
                           <div className="flex items-center gap-1.5">
-                            <FaMapMarkerAlt className="h-3 w-3 shrink-0 text-ink-mute" />
+                            <FaMapMarkerAlt className="h-3 w-3 shrink-0 opacity-70" />
                             <span className="line-clamp-1">
                               {lostItem.location || "Location not set"}
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
-                            <FaCalendarAlt className="h-3 w-3 shrink-0 text-ink-mute" />
+                            <FaCalendarAlt className="h-3 w-3 shrink-0 opacity-70" />
                             <span>{formatDate(lostItem?.date)}</span>
                           </div>
                         </div>
+                        <span className="mt-3 flex items-center gap-1 text-[12px] font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                          View details
+                        </span>
                       </div>
                     </button>
                   );
@@ -313,7 +320,7 @@ const LostItemsPage = () => {
               className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                 currentPage === 1
                   ? "cursor-not-allowed text-ink-mute"
-                  : "text-ink-dim hover:bg-white/5 hover:text-ink"
+                  : "text-ink-dim hover:bg-ink/5 hover:text-ink"
               }`}
             >
               <FaChevronLeft className="mr-2 h-3 w-3" />
@@ -342,7 +349,7 @@ const LostItemsPage = () => {
                     <button
                       key={1}
                       onClick={() => handlePageChange(1)}
-                      className="rounded-lg px-3 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-white/5"
+                      className="rounded-lg px-3 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-ink/5"
                     >
                       1
                     </button>
@@ -365,7 +372,7 @@ const LostItemsPage = () => {
                       className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                         currentPage === i
                           ? "bg-accent-strong text-accent-ink"
-                          : "text-ink-dim hover:bg-white/5"
+                          : "text-ink-dim hover:bg-ink/5"
                       }`}
                     >
                       {i}
@@ -386,7 +393,7 @@ const LostItemsPage = () => {
                     <button
                       key={totalPages}
                       onClick={() => handlePageChange(totalPages)}
-                      className="rounded-lg px-3 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-white/5"
+                      className="rounded-lg px-3 py-2 text-sm font-medium text-ink-dim transition-colors hover:bg-ink/5"
                     >
                       {totalPages}
                     </button>
@@ -404,7 +411,7 @@ const LostItemsPage = () => {
               className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                 currentPage === totalPages
                   ? "cursor-not-allowed text-ink-mute"
-                  : "text-ink-dim hover:bg-white/5 hover:text-ink"
+                  : "text-ink-dim hover:bg-ink/5 hover:text-ink"
               }`}
             >
               Next

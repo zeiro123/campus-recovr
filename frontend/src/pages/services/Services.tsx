@@ -77,11 +77,11 @@ const Services = () => {
   // Use server data if available, otherwise fallback to static data
   const services: Service[] = servicesData?.data || defaultServices;
   return (
-    <section id="features" className="py-16 lg:py-24">
+    <section id="features" className="py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="section-head">
           <span className="eyebrow">
-            <FaLayerGroup />
+            <FaLayerGroup className="h-3 w-3" />
             What we do
           </span>
           <h2 className="section-title">Our Services</h2>
@@ -91,19 +91,16 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service: Service, index: number) => (
-            <div
-              key={service.id || index}
-              className="card card-hover p-6"
-            >
-              <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent">
+            <div key={service.id || index} className="card p-5">
+              <div className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-accent/[0.08] text-accent">
                 {getServiceIcon(service.title)}
               </div>
-              <h3 className="mb-2 text-lg font-bold text-ink">
+              <h3 className="mb-1.5 text-[14.5px] font-semibold text-ink">
                 {service.title}
               </h3>
-              <p className="text-sm leading-relaxed text-ink-dim">
+              <p className="text-[13px] leading-relaxed text-ink-dim">
                 {service.description}
               </p>
             </div>

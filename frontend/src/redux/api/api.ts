@@ -404,6 +404,74 @@ const api = baseApi.injectEndpoints({
         };
       },
     }),
+
+    // ── verified student identity ──────────────────────────────────
+    getMyVerification: builder.query({
+      query: () => ({ url: "/verification/me", method: "GET" }),
+      providesTags: ["verification"],
+    }),
+    submitVerification: builder.mutation({
+      query: (formData: FormData) => ({
+        url: "/verification",
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: ["verification"],
+    }),
+    getVerificationQueue: builder.query({
+      query: (status?: string) => ({
+        url: "/verification",
+        method: "GET",
+        params: status ? { status } : undefined,
+      }),
+      providesTags: ["verification"],
+    }),
+    reviewVerification: builder.mutation({
+      query: ({ id, action, reason }: { id: string; action: "approve" | "reject"; reason?: string }) => ({
+        url: `/verification/${id}/${action}`,
+        method: "PUT",
+        body: { reason },
+      }),
+      invalidatesTags: ["verification"],
+    }),
+
+    // ── marketplace ────────────────────────────────────────────────
+    getListings: builder.query({
+      query: (params: any) => ({ url: "/listings", method: "GET", params }),
+      providesTags: ["listings"],
+    }),
+    getSingleListing: builder.query({
+      query: (id: string) => ({ url: `/listings/${id}`, method: "GET" }),
+      providesTags: ["listings"],
+    }),
+    getMyListings: builder.query({
+      query: () => ({ url: "/my/listings", method: "GET" }),
+      providesTags: ["listings"],
+    }),
+    createListing: builder.mutation({
+      query: (data: any) => ({ url: "/listings", method: "POST", body: data }),
+      invalidatesTags: ["listings"],
+    }),
+    updateListing: builder.mutation({
+      query: ({ id, ...data }: any) => ({
+        url: `/listings/${id}`,
+        method: "PUT",
+        body: data,
+      }),
+      invalidatesTags: ["listings"],
+    }),
+    setListingStatus: builder.mutation({
+      query: ({ id, status }: { id: string; status: string }) => ({
+        url: `/listings/${id}/status`,
+        method: "PUT",
+        body: { status },
+      }),
+      invalidatesTags: ["listings"],
+    }),
+    deleteListing: builder.mutation({
+      query: (id: string) => ({ url: `/listings/${id}`, method: "DELETE" }),
+      invalidatesTags: ["listings"],
+    }),
   }),
 });
 
@@ -447,4 +515,15 @@ export const {
   useCreateFaqMutation,
   useGetRecentActivityQuery,
   useAiSearchMutation,
+  useGetMyVerificationQuery,
+  useSubmitVerificationMutation,
+  useGetVerificationQueueQuery,
+  useReviewVerificationMutation,
+  useGetListingsQuery,
+  useGetSingleListingQuery,
+  useGetMyListingsQuery,
+  useCreateListingMutation,
+  useUpdateListingMutation,
+  useSetListingStatusMutation,
+  useDeleteListingMutation,
 } = api;

@@ -8,6 +8,21 @@ import {
   FaSearch,
 } from "react-icons/fa";
 
+const STEPS = [
+  {
+    title: "Report it",
+    body: "Log the item with a photo, the place and the date.",
+  },
+  {
+    title: "Find a match",
+    body: "Browse the listings or let AI search rank likely matches.",
+  },
+  {
+    title: "Claim and collect",
+    body: "Send a claim, verify the details, arrange the handover.",
+  },
+];
+
 const Banner = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -79,33 +94,23 @@ const Banner = () => {
 
   const currentSlideData = slides[currentSlide];
 
-  // Split the headline so .text-gradient lands on the key phrase only
+  // Split the headline so the key phrase can carry the accent colour
   const highlightIndex = currentSlideData.title.indexOf(
     currentSlideData.highlight
   );
 
   return (
-    <section className="relative flex min-h-[75vh] items-center overflow-hidden py-24 lg:py-28">
-      {/* Ambient accent glow + faint grid (page canvas shows through) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-[34rem] w-[58rem] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[110px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,black,transparent)]" />
-      </div>
-
-      <div className="relative mx-auto w-full max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden border-b border-line bg-surface">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20">
         <div key={currentSlide} className="animate-fade-up">
-          {/* Badge pill */}
-          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-surface/60 px-4 py-1.5 text-sm text-ink-dim backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {currentSlideData.badge}
-          </div>
+          <span className="eyebrow">University of Zimbabwe</span>
 
           {/* Headline */}
-          <h1 className="mb-6 text-4xl font-extrabold leading-[1.06] tracking-tight text-ink md:text-5xl lg:text-6xl">
+          <h1 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.6rem] lg:text-[3.1rem]">
             {highlightIndex >= 0 ? (
               <>
                 {currentSlideData.title.slice(0, highlightIndex)}
-                <span className="text-gradient">
+                <span className="text-accent">
                   {currentSlideData.highlight}
                 </span>
                 {currentSlideData.title.slice(
@@ -117,48 +122,78 @@ const Banner = () => {
             )}
           </h1>
 
-          <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-ink-dim lg:text-xl">
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-dim lg:text-base">
             {currentSlideData.description}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+          <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <Link
               to={currentSlideData.primaryButton.href}
-              className="btn btn-brand btn-lg group"
+              className="btn btn-brand btn-lg"
             >
               {currentSlideData.primaryButton.text}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                {currentSlideData.primaryButton.icon}
-              </span>
             </Link>
             <Link
               to={currentSlideData.secondaryButton.href}
-              className="btn btn-outline btn-lg group"
+              className="btn btn-outline btn-lg"
             >
               {currentSlideData.secondaryButton.text}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                {currentSlideData.secondaryButton.icon}
-              </span>
             </Link>
           </div>
 
           {/* Carousel indicators */}
-          <div className="mt-10 flex items-center justify-center gap-2">
-            {slides.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => handleDotClick(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  index === currentSlide
-                    ? "w-6 bg-accent"
-                    : "w-3 bg-white/20 hover:bg-white/40"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={index === currentSlide ? "true" : undefined}
-              />
-            ))}
+          <div className="mt-9 flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => handleDotClick(index)}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    index === currentSlide
+                      ? "w-7 bg-accent"
+                      : "w-3 bg-ink/15 hover:bg-ink/30"
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                  aria-current={index === currentSlide ? "true" : undefined}
+                />
+              ))}
+            </div>
+            <span className="text-[12px] font-medium tabular-nums text-ink-mute">
+              {currentSlide + 1} of {slides.length}
+            </span>
+          </div>
+        </div>
+
+        {/* How it works — quiet supporting panel, no invented numbers */}
+        <div className="relative hidden lg:block">
+          <div className="rounded-xl border border-line bg-surface-2 p-6">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-mute">
+                How it works
+              </p>
+            </div>
+            <ol className="mt-5 space-y-6">
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="flex gap-3.5">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-[11px] font-semibold text-ink">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 pt-0.5">
+                    <p className="text-[13.5px] font-semibold text-ink">
+                      {step.title}
+                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-ink-dim">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 border-t border-line pt-4 text-[12.5px] leading-relaxed text-ink-mute">
+              Free to use, and no personal details are required to browse.
+            </p>
           </div>
         </div>
       </div>

@@ -21,6 +21,14 @@ import { aiSearchValidation } from "../modules/aiSearch/aiSearch.validate";
 import { recentActivity } from "../utils/recentActivity";
 import { chatController } from "../chat/chat.controller";
 import { uploadController, upload } from "../upload/upload.controller";
+import { verificationController } from "../modules/verification/verification.controller";
+import {
+  evidenceUpload,
+} from "../modules/verification/verification.upload";
+import { VerificationSchema } from "../modules/verification/verification.validate";
+import { marketplaceController } from "../modules/marketplace/marketplace.controller";
+import { MarketplaceSchema } from "../modules/marketplace/marketplace.validate";
+import requireVerified from "../midddlewares/requireVerified";
 
 const router = express.Router();
 ////////////////////////////////////////////////// user //////////////////////////////////////////////
@@ -241,5 +249,50 @@ router.delete(
 router.delete("/chats/:id", auth(), chatController.deleteChat);
 // mark incoming messages read
 router.put("/chats/:id/read", auth(), chatController.markChatRead);
+
+//////////////////////////////////////////////////verified identity//////////////////////////////////////////////
+// submit a student ID for review (multipart field: "evidence")
+router.post(
+  "/verification",
+  auth(),
+  evidenceUpload.single("evidence"),
+  validateRequest(VerificationSchema.createVerificationSchema),
+  verificationController.submit
+);
+// my verification status
+router.get("/verification/me", auth(), verificationController.getMine);
+// admin review queue
+router.get("/verification", auth(), verificationController.adminList);
+// admin only: stream the stored ID photo
+router.get("/verification/:id/evidence", auth(), verificationController.evidence);
+// admin only: approve or reject
+router.put("/verification/:id/:action", auth(), verificationController.review);
+
+//////////////////////////////////////////////////marketplace//////////////////////////////////////////////
+// public browsing
+router.get("/listings", marketplaceController.getListings);
+router.get("/my/listings", auth(), marketplaceController.getMyListings);
+router.get("/listings/:id", marketplaceController.getSingle);
+// publishing requires a verified student
+router.post(
+  "/listings",
+  auth(),
+  requireVerified(),
+  validateRequest(MarketplaceSchema.createListingSchema),
+  marketplaceController.createListing
+);
+router.put(
+  "/listings/:id",
+  auth(),
+  validateRequest(MarketplaceSchema.updateListingSchema),
+  marketplaceController.updateListing
+);
+router.put(
+  "/listings/:id/status",
+  auth(),
+  validateRequest(MarketplaceSchema.statusSchema),
+  marketplaceController.setStatus
+);
+router.delete("/listings/:id", auth(), marketplaceController.remove);
 
 export default router;

@@ -333,7 +333,7 @@ const LostItemsManagement = () => {
               {filteredItems.map((item: LostItem) => (
                 <tr
                   key={item.id}
-                  className="transition-colors hover:bg-white/[0.03]"
+                  className="transition-colors hover:bg-ink/5/[0.03]"
                 >
                   <td className="px-6 py-4">
                     <div>
@@ -366,7 +366,7 @@ const LostItemsManagement = () => {
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => handleEdit(item)}
-                        className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-white/5 hover:text-ink"
+                        className="rounded-lg p-2 text-ink-mute transition-colors hover:bg-ink/5 hover:text-ink"
                         title="Edit item"
                       >
                         <FaEdit />

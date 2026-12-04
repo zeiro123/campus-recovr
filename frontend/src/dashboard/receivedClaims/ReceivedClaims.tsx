@@ -57,10 +57,10 @@ type Step = {
 };
 
 const NODE_CLS: Record<StepState, string> = {
-  done: "border-ok text-ok bg-white/[0.03]",
+  done: "border-ok text-ok bg-ink/[0.03]",
   pending: "border-line text-ink-mute bg-surface-2",
-  warn: "border-warn text-warn bg-white/[0.03]",
-  danger: "border-bad text-bad bg-white/[0.03]",
+  warn: "border-warn text-warn bg-ink/[0.03]",
+  danger: "border-bad text-bad bg-ink/[0.03]",
 };
 
 // One node per process step, derived from the claim's own fields:
@@ -503,7 +503,7 @@ const ReceivedClaimsPage = () => {
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="border-b border-line bg-white/[0.02]">
+                <thead className="border-b border-line bg-ink/[0.02]">
                   <tr>
                     <th className="px-6 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-mute">
                       Item
@@ -529,7 +529,7 @@ const ReceivedClaimsPage = () => {
                       <tr
                         key={claim.id}
                         onClick={() => openTrack(claim)}
-                        className="cursor-pointer transition-colors hover:bg-white/[0.03]"
+                        className="cursor-pointer transition-colors hover:bg-ink/5/[0.03]"
                       >
                         <td className="px-6 py-4 text-sm text-ink-dim">
                           <div className="flex items-center">

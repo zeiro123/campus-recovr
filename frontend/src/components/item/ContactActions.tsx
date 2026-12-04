@@ -88,7 +88,7 @@ const ContactActions = ({
             className="btn btn-brand flex items-center gap-2"
           >
             {isLoading ? (
-              <Spinner size="sm" className="text-white" />
+              <Spinner size="sm" className="text-accent-ink" />
             ) : (
               <FaCommentDots />
             )}

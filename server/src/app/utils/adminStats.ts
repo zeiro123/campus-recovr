@@ -10,7 +10,9 @@ export const adminStats = async (req: Request, res: Response) => {
   const result: any = {};
   try {
     const foundItems = await foundItemService.getFoundItem({});
-    const lostItems = await lostTItemServices.getLostItem();
+    const { items: lostItems } = await lostTItemServices.getLostItem({
+      limit: 1000,
+    });
     const totalUsers = await userService.allUsers();
     const claims = await claimsService.getClaim();
     let pendingClaims = 0;

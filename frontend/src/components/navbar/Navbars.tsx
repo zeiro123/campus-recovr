@@ -15,15 +15,20 @@ import {
   FaComments,
   FaBell,
   FaInbox,
+  FaStore,
+  FaIdCard,
 } from "react-icons/fa";
 import { getSocket, disconnectSocket } from "../../lib/socket";
 import { store } from "../../redux/store";
 import { useGetMyNotificationsQuery } from "../../redux/api/claimsApi";
 import { baseApi } from "../../redux/api/baseApi";
 import { useGetMyChatsQuery } from "../../redux/api/chatApi";
+import ThemeToggle from "../theme/ThemeToggle";
+import LogoMark from "../brand/LogoMark";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
+  { label: "Market", to: "/market" },
   { label: "Report Lost", to: "/reportlostItem" },
   { label: "Report Found", to: "/reportFoundItem" },
   { label: "Lost Items", to: "/lostItems" },
@@ -126,18 +131,16 @@ export function Navbars() {
   const linkClass = (active: boolean) =>
     `rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
       active
-        ? "bg-white/[0.07] text-ink"
-        : "text-ink-dim hover:bg-white/5 hover:text-ink"
+        ? "bg-ink/[0.07] text-ink"
+        : "text-ink-dim hover:bg-ink/5 hover:text-ink"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link to="/" className="flex shrink-0 items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-indigo-500 shadow-glow">
-            <FaSearch className="text-sm text-white" />
-          </span>
+          <LogoMark size={36} />
           <span className="hidden sm:block leading-tight">
             <span className="block text-[15px] font-extrabold tracking-tight text-ink">
               Campus RecovR
@@ -149,25 +152,27 @@ export function Navbars() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => (
+        <div className="hidden flex-1 justify-center lg:flex">
+          <nav className="flex items-center gap-0.5">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={linkClass(isActive(link.to))}
+              >
+                {link.label}
+              </Link>
+            ))}
             <Link
-              key={link.to}
-              to={link.to}
-              className={linkClass(isActive(link.to))}
+              to="/#aboutUs"
+              className={linkClass(
+                location.pathname === "/" && location.hash === "#aboutUs"
+              )}
             >
-              {link.label}
+              About
             </Link>
-          ))}
-          <Link
-            to="/#aboutUs"
-            className={linkClass(
-              location.pathname === "/" && location.hash === "#aboutUs"
-            )}
-          >
-            About
-          </Link>
-        </nav>
+          </nav>
+        </div>
 
         {/* Actions */}
         <div className="flex items-center gap-2">
@@ -201,6 +206,11 @@ export function Navbars() {
                   </span>
                 )}
               </Link>
+              {/* Theme */}
+              <div className="hidden sm:block">
+                <ThemeToggle />
+              </div>
+
               <div className="hidden text-right lg:block">
                 <p className="text-sm font-semibold text-ink">
                   {users?.name || "User"}
@@ -248,7 +258,7 @@ export function Navbars() {
                 </DropdownHeader>
 
                 {users?.role === "ADMIN" && (
-                  <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                  <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                     <Link to="/dashboard" className="flex w-full items-center gap-2.5">
                       <FaTachometerAlt className="text-accent" />
                       <span>Dashboard</span>
@@ -256,7 +266,7 @@ export function Navbars() {
                   </DropdownItem>
                 )}
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/settings"
                     className="flex w-full items-center gap-2.5"
@@ -266,7 +276,7 @@ export function Navbars() {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myLostItems"
                     className="flex w-full items-center gap-2.5"
@@ -276,7 +286,7 @@ export function Navbars() {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myFoundItems"
                     className="flex w-full items-center gap-2.5"
@@ -286,7 +296,7 @@ export function Navbars() {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/myClaimRequest"
                     className="flex w-full items-center gap-2.5"
@@ -296,13 +306,30 @@ export function Navbars() {
                   </Link>
                 </DropdownItem>
 
-                <DropdownItem className="rounded-lg text-ink-dim hover:bg-white/5 hover:text-ink">
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
                   <Link
                     to="/dashboard/receivedClaims"
                     className="flex w-full items-center gap-2.5"
                   >
                     <FaInbox className="text-accent" />
                     <span>Claims received</span>
+                  </Link>
+                </DropdownItem>
+
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
+                  <Link
+                    to="/dashboard/myListings"
+                    className="flex w-full items-center gap-2.5"
+                  >
+                    <FaStore className="text-accent" />
+                    <span>My listings</span>
+                  </Link>
+                </DropdownItem>
+
+                <DropdownItem className="rounded-lg text-ink-dim hover:bg-ink/5 hover:text-ink">
+                  <Link to="/verify" className="flex w-full items-center gap-2.5">
+                    <FaIdCard className="text-ok" />
+                    <span>Student verification</span>
                   </Link>
                 </DropdownItem>
 
@@ -321,10 +348,11 @@ export function Navbars() {
             </div>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
+              <ThemeToggle />
               <Link to="/login" className="btn btn-ghost">
                 Log in
               </Link>
-              <Link to="/register" className="btn btn-primary">
+              <Link to="/register" className="btn btn-outline">
                 Get started
               </Link>
             </div>
@@ -334,7 +362,7 @@ export function Navbars() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-lg text-ink-dim transition hover:bg-white/5 hover:text-ink lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line-strong text-ink-dim transition hover:border-accent/60 hover:text-ink lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -353,8 +381,8 @@ export function Navbars() {
                 to={link.to}
                 className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                   isActive(link.to)
-                    ? "bg-white/[0.07] text-ink"
-                    : "text-ink-dim hover:bg-white/5 hover:text-ink"
+                    ? "bg-ink/[0.07] text-ink"
+                    : "text-ink-dim hover:bg-ink/5 hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -362,10 +390,16 @@ export function Navbars() {
             ))}
             <Link
               to="/#aboutUs"
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-dim transition-colors hover:bg-white/5 hover:text-ink"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-dim transition-colors hover:bg-ink/5 hover:text-ink"
             >
               About
             </Link>
+            <div className="mt-2 flex items-center justify-between border-t border-line px-3 pt-3 sm:hidden">
+              <span className="text-[13px] font-medium text-ink-dim">
+                Appearance
+              </span>
+              <ThemeToggle />
+            </div>
             {!users?.email && (
               <div className="mt-2 flex gap-2 border-t border-line pt-3">
                 <Link to="/login" className="btn btn-outline flex-1">

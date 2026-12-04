@@ -25,31 +25,31 @@ const SuccessStats = () => {
     {
       icon: <FaBoxOpen className="h-5 w-5" />,
       number: foundCount.toLocaleString(),
-      label: "Found Items Listed",
-      description: "Items currently waiting to be reunited",
+      label: "Found items listed",
+      description: "Waiting to be claimed",
     },
     {
       icon: <FaExclamationTriangle className="h-5 w-5" />,
       number: lostCount.toLocaleString(),
-      label: "Lost Items Reported",
-      description: "Help someone find what matters",
+      label: "Lost items reported",
+      description: "Waiting to be matched",
     },
     {
       icon: <FaHeart className="h-5 w-5" />,
       number: total.toLocaleString(),
-      label: "Total Reports",
-      description: "Every report is a chance to reconnect",
+      label: "Total reports",
+      description: "Every report, all time",
     },
     {
       icon: <FaBrain className="h-5 w-5" />,
       number: String(categoryCount),
-      label: "Item Categories",
-      description: "Searchable with descriptions & AI matching",
+      label: "Item categories",
+      description: "Searchable by type",
     },
   ];
 
   return (
-    <section className="py-16 lg:py-24">
+    <section className="py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="section-head">
@@ -64,20 +64,17 @@ const SuccessStats = () => {
           </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Stats strip — one surface, hairline dividers */}
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
           {stats.map((stat, index) => (
-            <div key={index} className="card card-hover p-6 text-center">
-              <div className="mx-auto mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent">
-                {stat.icon}
-              </div>
-              <div className="text-4xl font-bold tabular-nums text-ink">
+            <div key={index} className="bg-surface px-5 py-7 text-center">
+              <div className="text-[1.75rem] font-semibold leading-none tabular-nums tracking-[-0.02em] text-ink">
                 {stat.number}
               </div>
-              <h3 className="mt-2 text-[13px] font-semibold uppercase tracking-wider text-ink-mute">
+              <h3 className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-dim">
                 {stat.label}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-dim">
+              <p className="mt-1 text-[12.5px] leading-relaxed text-ink-mute">
                 {stat.description}
               </p>
             </div>

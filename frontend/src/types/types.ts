@@ -77,3 +77,60 @@ export type RecentActivity = {
   timestamp?: string;
   time?: string;
 };
+
+// ── verified student identity ────────────────────────────────────────
+export type VerificationStatusT = "PENDING" | "VERIFIED" | "REJECTED";
+
+export type MyVerification = {
+  id: string;
+  status: VerificationStatusT;
+  method: string;
+  regNumberMasked: string;
+  fullName: string;
+  programme?: string;
+  rejectionReason?: string | null;
+  createdAt?: string;
+  reviewedAt?: string | null;
+};
+
+export type VerificationRequest = {
+  id: string;
+  status: VerificationStatusT;
+  method: string;
+  regNumberMasked: string;
+  fullName: string;
+  programme?: string;
+  createdAt?: string;
+  reviewedAt?: string | null;
+  rejectionReason?: string | null;
+  user?: { id: string; username: string; email: string; role: string };
+};
+
+// ── marketplace ──────────────────────────────────────────────────────
+export type ListingCondition = "NEW" | "LIKE_NEW" | "GOOD" | "FAIR";
+export type ListingStatusT = "ACTIVE" | "RESERVED" | "SOLD" | "WITHDRAWN";
+
+export type ListingSeller = {
+  id: string;
+  username?: string;
+  name?: string;
+  userImg?: string;
+  verification?: { status: VerificationStatusT; programme?: string } | null;
+};
+
+export type Listing = {
+  id: string;
+  sellerId?: string;
+  title: string;
+  description?: string;
+  priceCents: number;
+  currency: string;
+  condition: ListingCondition;
+  img?: string;
+  location?: string;
+  status: ListingStatusT;
+  views?: number;
+  createdAt?: string;
+  category?: ItemCategory | null;
+  seller?: ListingSeller;
+};

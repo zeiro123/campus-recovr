@@ -134,7 +134,7 @@ const UsersManagement = () => {
       case "USER":
         return "border-ok/30 bg-ok/10 text-emerald-300";
       default:
-        return "border-line-strong bg-white/5 text-ink-dim";
+        return "border-line-strong bg-ink/5 text-ink-dim";
     }
   };
 
@@ -147,7 +147,7 @@ const UsersManagement = () => {
       case "BANNED":
         return "border-bad/30 bg-bad/10 text-rose-300";
       default:
-        return "border-line-strong bg-white/5 text-ink-dim";
+        return "border-line-strong bg-ink/5 text-ink-dim";
     }
   };
 
@@ -328,7 +328,7 @@ const UsersManagement = () => {
               {filteredUsers.map((user: User) => (
                 <tr
                   key={user.id}
-                  className="transition-colors hover:bg-white/[0.03]"
+                  className="transition-colors hover:bg-ink/5/[0.03]"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center space-x-3">

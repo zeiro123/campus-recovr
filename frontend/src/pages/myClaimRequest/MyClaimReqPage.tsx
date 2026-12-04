@@ -308,7 +308,7 @@ const MyClaimReqPage = () => {
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="border-b border-line bg-white/[0.02]">
+                <thead className="border-b border-line bg-ink/[0.02]">
                   <tr>
                     <th className="px-6 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-mute">
                       Item
@@ -345,7 +345,7 @@ const MyClaimReqPage = () => {
                     return (
                       <tr
                         key={claim.id}
-                        className="transition-colors hover:bg-white/[0.03]"
+                        className="transition-colors hover:bg-ink/5/[0.03]"
                       >
                         <td className="px-6 py-4 text-sm text-ink-dim">
                           <div className="flex items-center">

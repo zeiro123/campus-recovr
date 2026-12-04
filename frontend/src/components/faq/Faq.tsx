@@ -41,34 +41,32 @@ const Faq = () => {
   const faqs: FaqItem[] = defaultFaqs;
 
   return (
-    <div className="py-16 lg:py-24">
+    <div className="py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row">
+        <div className="flex max-w-6xl flex-col gap-10 lg:flex-row lg:gap-16">
           <div className="flex flex-col text-left lg:basis-1/2">
-            <span className="eyebrow mb-4">FAQ</span>
-            <h2 className="section-title mb-4">Frequently Asked Questions</h2>
-            <p className="text-ink-dim">
+            <span className="eyebrow mb-3">FAQ</span>
+            <h2 className="section-title mb-3">Frequently asked questions</h2>
+            <p className="max-w-md text-[15px] leading-relaxed text-ink-dim">
               Find answers to common questions about our lost and found
               management system.
             </p>
           </div>
 
-          <ul className="space-y-3 lg:basis-1/2">
+          <ul className="lg:basis-1/2">
             {faqs.map((faq, index) => (
-              <li key={index} className="card overflow-hidden">
+              <li key={index} className="border-b border-line first:border-t">
                 <button
                   type="button"
-                  className={`flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-semibold transition-colors duration-200 ${
-                    expandedIndex === index
-                      ? "text-accent"
-                      : "text-ink hover:bg-white/[0.03]"
+                  className={`flex w-full items-center justify-between gap-4 py-4 text-left text-[13.5px] font-medium transition-colors duration-200 ${
+                    expandedIndex === index ? "text-ink" : "text-ink hover:text-accent"
                   }`}
                   onClick={() => toggleFaq(index)}
                   aria-expanded={expandedIndex === index}
                 >
                   <span className="flex-1">{faq.question}</span>
                   <FaChevronDown
-                    className={`shrink-0 transition-transform duration-300 ${
+                    className={`h-3 w-3 shrink-0 transition-transform duration-300 ${
                       expandedIndex === index
                         ? "rotate-180 text-accent"
                         : "text-ink-mute"
@@ -76,18 +74,18 @@ const Faq = () => {
                   />
                 </button>
                 <div
-                  className={`transition-[max-height] duration-500 ease-in-out overflow-hidden ${
+                  className={`overflow-hidden transition-[max-height] duration-500 ease-in-out ${
                     expandedIndex === index ? "max-h-[300px]" : "max-h-0"
                   }`}
                 >
                   <div
-                    className={`px-5 pb-5 transition-transform duration-500 ${
+                    className={`pb-5 transition-transform duration-500 ${
                       expandedIndex === index
                         ? "translate-y-0"
                         : "-translate-y-4"
                     }`}
                   >
-                    <div className="text-sm leading-relaxed text-ink-dim">
+                    <div className="text-[13.5px] leading-relaxed text-ink-dim">
                       {faq.answer}
                     </div>
                   </div>

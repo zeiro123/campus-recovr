@@ -131,7 +131,7 @@ const ClaimsManagement = () => {
       case "REJECTED":
         return "border-bad/30 bg-bad/10 text-rose-300";
       default:
-        return "border-line-strong bg-white/5 text-ink-dim";
+        return "border-line-strong bg-ink/5 text-ink-dim";
     }
   };
 
@@ -309,7 +309,7 @@ const ClaimsManagement = () => {
               {filteredClaims.map((claim) => (
                 <tr
                   key={claim.id}
-                  className="transition-colors hover:bg-white/[0.03]"
+                  className="transition-colors hover:bg-ink/5/[0.03]"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center space-x-3">

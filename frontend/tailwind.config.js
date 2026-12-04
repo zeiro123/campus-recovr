@@ -1,5 +1,10 @@
 import flowbiteReact from "flowbite-react/plugin/tailwindcss";
 
+// Every colour resolves through a CSS variable so the same class name works in
+// both themes. `rgb(var(--x) / <alpha-value>)` keeps Tailwind's opacity
+// modifiers (bg-ink/5) working.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -10,51 +15,50 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
-        // ── University of Zimbabwe palette (dark navy + UZ orange) ──
-        canvas: '#0b1424',                       // page background (deep navy)
-        card: '#152743',                         // solid panel fill (assistant, chat)
-        surface: {                               // panels / cards
-          DEFAULT: '#111e33',
-          2: '#16263f',                          // inputs, inset areas
-          3: '#1c304e',                          // raised / hover fill
-          4: '#243a5c',                          // strongest fill
+        canvas: v('canvas'),
+        card: v('card'),
+        surface: {
+          DEFAULT: v('surface'),
+          2: v('surface-2'),
+          3: v('surface-3'),
+          4: v('surface-4'),
         },
-        line: {                                  // hairline borders
-          DEFAULT: 'rgba(148,180,255,0.09)',
-          strong: 'rgba(148,180,255,0.18)',
+        line: {
+          DEFAULT: 'rgb(var(--line) / var(--line-a))',
+          strong: 'rgb(var(--line) / var(--line-strong-a))',
         },
-        ink: {                                   // text ramp (all ≥4.5:1 on canvas/surface)
-          DEFAULT: '#f4f6fb',
-          dim: '#b6c2d9',
-          mute: '#8d9cb8',
+        ink: {
+          DEFAULT: v('ink'),
+          dim: v('ink-dim'),
+          mute: v('ink-mute'),
         },
         accent: {
-          DEFAULT: '#F87D0D',                    // UZ orange (top nav bar)
-          soft: '#F0A030',                       // UZ amber stripe
-          strong: '#E06F00',
-          deep: '#C25E00',
-          ink: '#2b1602',                        // text on accent fills
+          DEFAULT: v('accent'),
+          soft: v('accent-soft'),
+          strong: v('accent-strong'),
+          deep: v('accent-deep'),
+          ink: v('accent-ink'),
         },
-        'accent2': {
-          DEFAULT: '#1E56A0',                    // UZ royal blue bands
-          soft: '#3F6FC1',                       // UZ nav-link blue
+        accent2: {
+          DEFAULT: v('accent'),
+          soft: v('accent'),
         },
-        ok: '#34d399',
-        warn: '#fbbf24',
-        bad: '#fb7185',
+        ok: v('ok'),
+        warn: v('warn'),
+        bad: v('bad'),
       },
       boxShadow: {
-        card: '0 1px 0 0 rgba(255,255,255,0.03) inset, 0 12px 32px -18px rgba(0,0,0,0.9)',
-        pop: '0 24px 48px -20px rgba(0,0,0,0.85)',
-        glow: '0 10px 30px -12px rgba(248,125,13,0.45)',
-        ring: '0 0 0 1px rgba(255,255,255,0.06)',
+        card: 'var(--shadow-card)',
+        pop: 'var(--shadow-pop)',
+        glow: 'var(--shadow-glow)',
+        ring: 'var(--shadow-ring)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.5s ease-out both',
-        'fade-up': 'fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both',
+        'fade-in': 'fadeIn 0.4s ease-out both',
+        'fade-up': 'fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both',
         'slide-in': 'slideIn 0.3s ease-out',
         'scale-in': 'scaleIn 0.2s ease-out',
         'shimmer': 'shimmer 1.6s linear infinite',
@@ -65,15 +69,15 @@ export default {
           '100%': { opacity: '1' },
         },
         fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         slideIn: {
-          '0%': { transform: 'translateY(10px)', opacity: '0' },
+          '0%': { transform: 'translateY(8px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
         scaleIn: {
-          '0%': { transform: 'scale(0.9)', opacity: '0' },
+          '0%': { transform: 'scale(0.96)', opacity: '0' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
         shimmer: {
